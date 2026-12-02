@@ -10,6 +10,7 @@ Working title: `sensor-widgets`. A mobile app for Android and iOS that serves as
 - Local formula calculation for every widget type and every multi-value row: arithmetic expressions combining multiple InfluxDB fields/measurements (`+ - * /`, comparisons, `if`, functions such as `min`, `max`, `clamp`, `pow`, `sqrt`, `ln`, constants `pi`/`e`) with named intermediate steps. Variables are picked from the database schema. History charts and aggregates are calculated per time bucket with a configurable gap policy. An in-app help page with templates (e.g. IAQ for the Sensirion SEN66) explains the language.
 - Per-widget configuration: connection, measurement, field, formula, filter, time range, unit, colors, thresholds, value gradient for history charts (color stops, area fill, grid, axes, min/max markers) and appearance (background color and opacity, text and accent color, font scale, corner radius).
 - Widgets fetch their data themselves in the background and refresh on the platform schedule (about every 15-30 minutes).
+- Interactive history in the app: tapping a home screen widget opens its detail screen (a multi-value row opens that row). There the user drags a finger across the chart to read time and value of every point, switches the range (1h to 30d) and sees min, max and average; gauge zones, lamp on-phases and multi-value rows with a shared cursor are shown per type. Home screen widgets themselves cannot be scrubbed (Android and iOS give widgets taps only); with "axes" on they show times below the chart.
 - Many widgets can be created and managed from the app.
 
 ## Non-goals
@@ -28,7 +29,7 @@ Working title: `sensor-widgets`. A mobile app for Android and iOS that serves as
 ## Decisions & status
 - Display title: `Sensor Widgets`, Android package: `io.github.sphaerox.influx_sensor_widgets`, iOS bundle ID: `io.github.mgasc.influx_sensor_widgets`.
 - Technical decisions: see `docs/architecture.md`.
-- Implementation roadmap: see `Roadmap/README.md` (milestones 1 to 4 implemented; `Task_21`, a dashboard layout bug, could not be reproduced and is covered by regression tests only).
+- Implementation roadmap: see `Roadmap/README.md` (milestones 1 to 5 implemented; `Task_21`, a dashboard layout bug, could not be reproduced and is covered by regression tests only).
 - Store release remains optional and may be done later.
 
 ---

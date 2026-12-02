@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sensor_widgets/core/theme/app_theme.dart';
 import 'package:sensor_widgets/l10n/generated/app_localizations.dart';
+import 'package:sensor_widgets/presentation/navigation/widget_launch_handler.dart';
 import 'package:sensor_widgets/presentation/screens/dashboard/widgets_dashboard_screen.dart';
 
 /// The root application widget for Sensor Widgets.
@@ -26,7 +27,7 @@ class SensorWidgetsApp extends StatelessWidget {
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       themeMode: ThemeMode.system,
-      home: home,
+      home: WidgetLaunchHandler(child: home),
     );
   }
 }

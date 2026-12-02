@@ -10,6 +10,7 @@ import 'package:sensor_widgets/presentation/controllers/widgets_controller.dart'
 import 'package:sensor_widgets/presentation/help/formula_help_screen.dart';
 import 'package:sensor_widgets/presentation/providers/storage_providers.dart';
 import 'package:sensor_widgets/presentation/screens/connections/connections_list_screen.dart';
+import 'package:sensor_widgets/presentation/screens/detail/widget_detail_screen.dart';
 import 'package:sensor_widgets/presentation/screens/editor/widget_editor_screen.dart';
 import 'package:sensor_widgets/presentation/widgets/preview/history_chart_painter.dart';
 import 'package:sensor_widgets/presentation/widgets/widget_type_visuals.dart';
@@ -212,6 +213,14 @@ class _WidgetCardItem extends ConsumerWidget {
     );
   }
 
+  void _openHistory(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => WidgetDetailScreen(widgetDef: widgetDef),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
@@ -306,7 +315,9 @@ class _WidgetCardItem extends ConsumerWidget {
     return PopupMenuButton<String>(
       tooltip: l10n.dashboardActionsTooltip,
       onSelected: (value) async {
-        if (value == 'edit') {
+        if (value == 'history') {
+          _openHistory(context);
+        } else if (value == 'edit') {
           _openEditor(context);
         } else if (value == 'duplicate') {
           await ref
@@ -319,6 +330,17 @@ class _WidgetCardItem extends ConsumerWidget {
         }
       },
       itemBuilder: (context) => [
+        PopupMenuItem(
+          key: Key('dashboard_card_history_${widgetDef.id}'),
+          value: 'history',
+          child: Row(
+            children: [
+              const Icon(Icons.show_chart, size: 20),
+              const SizedBox(width: 8),
+              Text(l10n.dashboardShowHistory),
+            ],
+          ),
+        ),
         PopupMenuItem(
           value: 'edit',
           child: Row(
@@ -434,7 +456,7 @@ class _LiveCardPreview extends ConsumerWidget {
             for (final k in ['min', 'mean', 'max'])
               Expanded(
                 child: Text(
-                  '${k == 'mean' ? 'Ø' : k.toUpperCase()} ${_fmt(agg[k])}',
+                  '${k == 'mean' ? 'Ã˜' : k.toUpperCase()} ${_fmt(agg[k])}',
                   style: theme.textTheme.bodyMedium,
                 ),
               ),
@@ -540,7 +562,7 @@ class _MiniPreview extends StatelessWidget {
       case WidgetType.aggregate:
         content = Row(
           children: [
-            for (final label in ['MIN', 'Ø', 'MAX'])
+            for (final label in ['MIN', 'Ã˜', 'MAX'])
               Expanded(
                 child: Text(
                   label,

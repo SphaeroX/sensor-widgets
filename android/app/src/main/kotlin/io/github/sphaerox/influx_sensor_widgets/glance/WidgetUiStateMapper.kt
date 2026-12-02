@@ -142,10 +142,12 @@ object WidgetUiStateMapper {
             WidgetType.HISTORY_CHART -> {
                 val pointsArr = cacheObj.optJSONArray("points")
                 val pointValues = mutableListOf<Double>()
+                val pointTimes = mutableListOf<Long>()
                 if (pointsArr != null) {
                     for (i in 0 until pointsArr.length()) {
                         val p = pointsArr.getJSONObject(i)
                         pointValues.add(p.getDouble("v"))
+                        if (p.has("t")) pointTimes.add(p.getLong("t"))
                     }
                 }
                 val normalized = ChartMathAndFormatter.normalizePoints(pointValues)
@@ -162,6 +164,7 @@ object WidgetUiStateMapper {
                     singleValue = ChartMathAndFormatter.formatValue(latest, widget.decimalPlaces),
                     chartNormalizedPoints = normalized,
                     chartValues = pointValues,
+                    chartTimestamps = pointTimes.takeIf { it.isNotEmpty() && it.size == pointValues.size },
                     chartStyle = widget.chartStyle,
                     chartMinStr = ChartMathAndFormatter.formatValue(minVal, widget.decimalPlaces),
                     chartMaxStr = ChartMathAndFormatter.formatValue(maxVal, widget.decimalPlaces),

@@ -57,6 +57,17 @@ class DurationUtils {
     return _coarsest(rangeSeconds, defaultTargetBuckets);
   }
 
+  /// Bucket count the interactive detail chart aims for (at most).
+  static const int detailTargetBuckets = 240;
+
+  /// Bucket interval of the detail screen for [timeRange]: the finest
+  /// interval of the ladder with at most [detailTargetBuckets] buckets.
+  static String detailBucketInterval(String timeRange) {
+    final rangeSeconds = parseSeconds(timeRange);
+    if (rangeSeconds == null) return '1h';
+    return _coarsest(rangeSeconds, detailTargetBuckets);
+  }
+
   static String _coarsest(int rangeSeconds, int maxCount) {
     for (final candidate in _ladder) {
       if (rangeSeconds / parseSeconds(candidate)! <= maxCount) return candidate;

@@ -193,6 +193,18 @@ extension Color {
 public struct StyledHistoryChart: View {
     public let series: [SensorDataPoint]
     public let style: ChartStyle
+    @Environment(\.widgetFamily) private var family
+
+    /// Time axis (Task_39): only with `showAxes`, the same ticks as Android and the app preview.
+    private var timeTicks: [TimeAxisTicks.Tick] {
+        guard style.showAxes else { return [] }
+        return TimeAxisTicks.forSeries(series, maxTicks: family == .systemSmall ? 3 : 4)
+    }
+
+    private func timeLabel(_ date: Date?) -> String {
+        guard let date else { return "" }
+        return timeTicks.first { $0.date == date }?.label ?? ""
+    }
 
     private var dataMin: Double { series.map { $0.value }.min() ?? 0 }
     private var dataMax: Double { series.map { $0.value }.max() ?? 0 }
@@ -251,7 +263,14 @@ public struct StyledHistoryChart: View {
                 .foregroundStyle(Color.accentColor)
             }
         }
-        .chartXAxis(.hidden)
+        // No ticks (axes off) means no marks at all, as before.
+        .chartXAxis {
+            AxisMarks(values: timeTicks.map { $0.date }) { value in
+                AxisValueLabel {
+                    Text(timeLabel(value.as(Date.self)))
+                }
+            }
+        }
         .chartYScale(domain: domain)
         .chartYAxis {
             AxisMarks(values: .automatic(desiredCount: 4)) { _ in
@@ -414,6 +433,18 @@ public struct AggregateWidgetView: View {
 public struct MultiValueWidgetView: View {
     public let widget: WidgetDefinition
     public let data: CachedSensorData?
+    @Environment(\.widgetFamily) private var family
+
+    /// Medium and large widgets: a row opens the detail screen with this row selected (`?item=`).
+    /// Small widgets only support the whole-widget `widgetURL`.
+    @ViewBuilder
+    private func rowLink<Content: View>(_ field: String, @ViewBuilder content: () -> Content) -> some View {
+        if family != .systemSmall, let url = WidgetLaunchLink.url(widgetId: widget.id, itemField: field) {
+            Link(destination: url) { content() }
+        } else {
+            content()
+        }
+    }
 
     public var body: some View {
         let multi = data?.multiValues ?? [:]
@@ -431,22 +462,24 @@ public struct MultiValueWidgetView: View {
             ForEach(items.prefix(3), id: \.field) { item in
                 let val = multi[item.field]
                 let rowError = data?.multiErrors?[item.field]
-                HStack {
-                    Text(item.label ?? item.field)
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                    Spacer()
-                    if let rowError = rowError {
-                        Text(WidgetTexts.current.text(.rowError, rowError))
+                rowLink(item.field) {
+                    HStack {
+                        Text(item.label ?? item.field)
                             .font(.caption2)
-                            .foregroundStyle(.red)
+                            .foregroundStyle(.secondary)
                             .lineLimit(1)
-                    } else {
-                        Text(WidgetViewHelpers.formatValue(val, decimalPlaces: item.decimalPlaces ?? widget.decimalPlaces, unit: item.unit ?? widget.unit))
-                            .font(.caption)
-                            .fontWeight(.bold)
-                            .lineLimit(1)
+                        Spacer()
+                        if let rowError = rowError {
+                            Text(WidgetTexts.current.text(.rowError, rowError))
+                                .font(.caption2)
+                                .foregroundStyle(.red)
+                                .lineLimit(1)
+                        } else {
+                            Text(WidgetViewHelpers.formatValue(val, decimalPlaces: item.decimalPlaces ?? widget.decimalPlaces, unit: item.unit ?? widget.unit))
+                                .font(.caption)
+                                .fontWeight(.bold)
+                                .lineLimit(1)
+                        }
                     }
                 }
             }
@@ -566,7 +599,7 @@ public struct SensorWidgetEntryView: View {
                             .lineLimit(2)
                     }
                 }
-                .widgetURL(URL(string: "influxwidget://widget/\(widget.id)"))
+                .widgetURL(WidgetLaunchLink.url(widgetId: widget.id))
         } else {
             VStack(spacing: 4) {
                 Image(systemName: "gauge.with.needle")

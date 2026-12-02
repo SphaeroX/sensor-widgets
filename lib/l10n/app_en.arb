@@ -43,6 +43,52 @@
     }
   },
   "dashboardActionsTooltip": "Actions",
+  "widgetLaunchUnknown": "This widget no longer exists in the app.",
+  "chartTooFewPoints": "Not enough data points for a chart.",
+  "dashboardShowHistory": "Show history",
+  "detailRefreshTooltip": "Refresh",
+  "detailRetry": "Retry",
+  "detailNoData": "No data in this time range.",
+  "detailLatest": "Latest {time}",
+  "@detailLatest": {
+    "placeholders": {
+      "time": {"type": "String"}
+    }
+  },
+  "detailStatMin": "Min",
+  "detailStatMax": "Max",
+  "detailStatMean": "Avg",
+  "detailAggregateCaption": "{function} over the range",
+  "detailLampOn": "On at {time}",
+  "@detailLampOn": {
+    "placeholders": {
+      "time": {"type": "String"}
+    }
+  },
+  "detailLampOff": "Off at {time}",
+  "@detailLampOff": {
+    "placeholders": {
+      "time": {"type": "String"}
+    }
+  },
+  "@detailAggregateCaption": {
+    "placeholders": {
+      "function": {"type": "String"}
+    }
+  },
+  "chartSemantics": "History from {start} to {end}: min {min}, max {max}, latest {latest}",
+  "@chartSemantics": {
+    "placeholders": {
+      "start": {"type": "String"},
+      "end": {"type": "String"},
+      "min": {"type": "String"},
+      "max": {"type": "String"},
+      "latest": {"type": "String"}
+    }
+  },
+  "@widgetLaunchUnknown": {
+    "description": "Snackbar when a home screen widget opens the app with an id that is not configured."
+  },
   "connectionsTitle": "InfluxDB Connections",
   "connectionsEmptyTitle": "No connections configured",
   "connectionsEmptyHint": "Tap + to add an InfluxDB server",

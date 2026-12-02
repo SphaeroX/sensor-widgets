@@ -74,6 +74,65 @@ class AppLocalizationsDe extends AppLocalizations {
   String get dashboardActionsTooltip => 'Aktionen';
 
   @override
+  String get widgetLaunchUnknown =>
+      'Dieses Widget gibt es in der App nicht mehr.';
+
+  @override
+  String get chartTooFewPoints => 'Zu wenige Messpunkte für einen Verlauf.';
+
+  @override
+  String get dashboardShowHistory => 'Verlauf anzeigen';
+
+  @override
+  String get detailRefreshTooltip => 'Aktualisieren';
+
+  @override
+  String get detailRetry => 'Erneut laden';
+
+  @override
+  String get detailNoData => 'Keine Messwerte in diesem Zeitraum.';
+
+  @override
+  String detailLatest(String time) {
+    return 'Zuletzt $time';
+  }
+
+  @override
+  String get detailStatMin => 'Min';
+
+  @override
+  String get detailStatMax => 'Max';
+
+  @override
+  String get detailStatMean => 'Ø';
+
+  @override
+  String detailAggregateCaption(String function) {
+    return '$function im Zeitraum';
+  }
+
+  @override
+  String detailLampOn(String time) {
+    return 'An um $time';
+  }
+
+  @override
+  String detailLampOff(String time) {
+    return 'Aus um $time';
+  }
+
+  @override
+  String chartSemantics(
+    String start,
+    String end,
+    String min,
+    String max,
+    String latest,
+  ) {
+    return 'Verlauf von $start bis $end: Min $min, Max $max, zuletzt $latest';
+  }
+
+  @override
   String get connectionsTitle => 'InfluxDB-Verbindungen';
 
   @override

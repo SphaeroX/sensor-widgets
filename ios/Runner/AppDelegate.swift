@@ -14,6 +14,9 @@ import UserNotifications
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     registerNotificationChannel(engineBridge.pluginRegistry)
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "SensorWidgetsLaunch") {
+      WidgetLaunchRelay.shared.attach(messenger: registrar.messenger())
+    }
   }
 
   /// `sensor_widgets/notifications`: the app asks for permission, the widget extension posts

@@ -298,6 +298,7 @@ class WidgetLivePreviewCard extends StatelessWidget {
                   key: const Key('history_chart_canvas'),
                   painter: HistoryChartPainter(
                     values: points.map((p) => p.value).toList(),
+                    timestamps: points.map((p) => p.timestamp).toList(),
                     style: widgetDef.chartStyle!,
                     lineColor: theme.colorScheme.primary,
                     labelColor: theme.colorScheme.onSurfaceVariant,

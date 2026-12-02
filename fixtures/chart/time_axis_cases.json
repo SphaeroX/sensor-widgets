@@ -1,0 +1,76 @@
+{
+  "description": "Time axis ticks (Task_36/39). Shared by Dart, Kotlin and Swift. Ladder of steps in minutes; the smallest step with at most maxTicks ticks in [startMs, endMs] wins. Ticks sit on whole multiples of the step in local time (epoch + utcOffsetMinutes), so day steps start at local midnight. Labels: HH:mm for steps below one day, dd.MM. from one day on. tickMs are UTC epoch milliseconds.",
+  "ladderMinutes": [5, 10, 15, 30, 60, 120, 180, 360, 720, 1440, 2880, 10080],
+  "cases": [
+    {
+      "name": "24h in CET, at most 5 ticks -> every 6 hours",
+      "startMs": 1796091840000,
+      "endMs": 1796178240000,
+      "maxTicks": 5,
+      "utcOffsetMinutes": 60,
+      "stepMinutes": 360,
+      "tickMs": [1796101200000, 1796122800000, 1796144400000, 1796166000000],
+      "labels": ["06:00", "12:00", "18:00", "00:00"]
+    },
+    {
+      "name": "1h in UTC, at most 4 ticks -> every 15 minutes",
+      "startMs": 1796125620000,
+      "endMs": 1796129220000,
+      "maxTicks": 4,
+      "utcOffsetMinutes": 0,
+      "stepMinutes": 15,
+      "tickMs": [1796126400000, 1796127300000, 1796128200000, 1796129100000],
+      "labels": ["12:00", "12:15", "12:30", "12:45"]
+    },
+    {
+      "name": "7 days in CET, at most 4 ticks -> every 2 days at local midnight",
+      "startMs": 1795573440000,
+      "endMs": 1796178240000,
+      "maxTicks": 4,
+      "utcOffsetMinutes": 60,
+      "stepMinutes": 2880,
+      "tickMs": [1795734000000, 1795906800000, 1796079600000],
+      "labels": ["27.11.", "29.11.", "01.12."]
+    },
+    {
+      "name": "30 days in UTC, at most 5 ticks -> weekly",
+      "startMs": 1793491200000,
+      "endMs": 1796083200000,
+      "maxTicks": 5,
+      "utcOffsetMinutes": 0,
+      "stepMinutes": 10080,
+      "tickMs": [1793836800000, 1794441600000, 1795046400000, 1795651200000],
+      "labels": ["05.11.", "12.11.", "19.11.", "26.11."]
+    },
+    {
+      "name": "6h in New York (negative offset), at most 4 ticks -> every 2 hours",
+      "startMs": 1796127000000,
+      "endMs": 1796148600000,
+      "maxTicks": 4,
+      "utcOffsetMinutes": -300,
+      "stepMinutes": 120,
+      "tickMs": [1796130000000, 1796137200000, 1796144400000],
+      "labels": ["08:00", "10:00", "12:00"]
+    },
+    {
+      "name": "ticks on the range borders count",
+      "startMs": 1796083200000,
+      "endMs": 1796094000000,
+      "maxTicks": 4,
+      "utcOffsetMinutes": 0,
+      "stepMinutes": 60,
+      "tickMs": [1796083200000, 1796086800000, 1796090400000, 1796094000000],
+      "labels": ["00:00", "01:00", "02:00", "03:00"]
+    },
+    {
+      "name": "empty range has no ticks",
+      "startMs": 1796094000000,
+      "endMs": 1796094000000,
+      "maxTicks": 4,
+      "utcOffsetMinutes": 0,
+      "stepMinutes": null,
+      "tickMs": [],
+      "labels": []
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 package io.github.sphaerox.influx_sensor_widgets.glance
 
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -15,6 +17,7 @@ import androidx.glance.Image
 import androidx.glance.ImageProvider
 import androidx.glance.LocalContext
 import androidx.glance.LocalSize
+import androidx.glance.action.Action
 import androidx.glance.action.ActionParameters
 import androidx.glance.action.actionParametersOf
 import androidx.glance.action.actionStartActivity
@@ -24,6 +27,7 @@ import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.action.ActionCallback
 import androidx.glance.appwidget.action.actionRunCallback
+import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
 import androidx.glance.appwidget.state.updateAppWidgetState
@@ -53,6 +57,7 @@ import io.github.sphaerox.influx_sensor_widgets.l10n.WidgetTexts
 import io.github.sphaerox.influx_sensor_widgets.model.WidgetType
 import io.github.sphaerox.influx_sensor_widgets.storage.WidgetStorageReader
 import io.github.sphaerox.influx_sensor_widgets.worker.WidgetRefreshWorker
+import java.util.TimeZone
 
 private val ColorError = ColorProvider(Color(0xFFF38BA8))
 
@@ -143,7 +148,7 @@ class SensorGlanceAppWidget : GlanceAppWidget() {
                     .fillMaxSize()
                     .background(LocalPalette.current.background)
                     .cornerRadius(LocalPalette.current.palette.cornerRadiusDp.dp)
-                    .clickable(actionStartActivity<MainActivity>()),
+                    .clickable(openAppAction(LocalContext.current, state.widgetId)),
         ) {
             Box(modifier = GlanceModifier.fillMaxSize().padding(12.dp)) {
                 WidgetStateContent(state)
@@ -152,6 +157,21 @@ class SensorGlanceAppWidget : GlanceAppWidget() {
                 RefreshTapTarget(state.widgetId)
             }
         }
+    }
+
+    /**
+     * Opens the app; a configured widget opens its detail screen via [WidgetLaunchLink],
+     * an unconfigured one just the dashboard.
+     */
+    private fun openAppAction(
+        context: Context,
+        widgetId: String,
+        itemField: String? = null,
+    ): Action {
+        if (widgetId.isEmpty()) return actionStartActivity<MainActivity>()
+        val intent =
+            Intent(Intent.ACTION_VIEW, Uri.parse(WidgetLaunchLink.build(widgetId, itemField)), context, MainActivity::class.java)
+        return actionStartActivity(intent)
     }
 
     /**
@@ -382,7 +402,15 @@ class SensorGlanceAppWidget : GlanceAppWidget() {
             val bitmap =
                 (
                     if (style != null && values != null) {
-                        NativeChartBitmapRenderer.renderChart(values, style, bitmapWidth, bitmapHeight)
+                        val times = state.chartTimestamps
+                        NativeChartBitmapRenderer.renderChart(
+                            values,
+                            style,
+                            bitmapWidth,
+                            bitmapHeight,
+                            timestamps = times,
+                            utcOffsetMinutes = times?.lastOrNull()?.let { TimeZone.getDefault().getOffset(it) / 60_000 } ?: 0,
+                        )
                     } else {
                         null
                     }
@@ -534,10 +562,12 @@ class SensorGlanceAppWidget : GlanceAppWidget() {
     private fun MultiValueView(state: WidgetUiState) {
         val vals = state.multiValues ?: emptyMap()
         val rowCount = WidgetSizing.multiValueRowCount(LocalSize.current.height.value, LocalPalette.current.palette.fontScale)
+        val context = LocalContext.current
         Column(modifier = GlanceModifier.fillMaxSize()) {
             for ((key, value) in vals.entries.take(rowCount)) {
+                // A row opens the detail screen with this row selected (`?item=`).
                 Row(
-                    modifier = GlanceModifier.fillMaxWidth(),
+                    modifier = GlanceModifier.fillMaxWidth().clickable(openAppAction(context, state.widgetId, key)),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(

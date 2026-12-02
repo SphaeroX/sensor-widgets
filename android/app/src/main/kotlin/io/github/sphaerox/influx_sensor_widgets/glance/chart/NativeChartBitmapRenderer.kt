@@ -25,8 +25,10 @@ object NativeChartBitmapRenderer {
         width: Int = 300,
         height: Int = 100,
         lineColor: Int = 0xFF7C4DFF.toInt(),
+        timestamps: List<Long>? = null,
+        utcOffsetMinutes: Int = 0,
     ): Bitmap? {
-        val plan = ChartRenderPlan.create(values, style, width, height) ?: return null
+        val plan = ChartRenderPlan.create(values, style, width, height, timestamps, utcOffsetMinutes) ?: return null
         val bitmap = Bitmap.createBitmap(plan.width, plan.height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
 
@@ -94,6 +96,20 @@ object NativeChartBitmapRenderer {
                 }
             canvas.drawText(topLabel, 0f, plan.top + 12f, textPaint)
             canvas.drawText(bottomLabel, 0f, plan.bottom, textPaint)
+        }
+
+        if (plan.xTicks.isNotEmpty()) {
+            val tickPaint =
+                Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    color = LABEL_COLOR
+                    textSize = 16f
+                }
+            val baseline = plan.bottom + ChartRenderPlan.TIME_AXIS_HEIGHT
+            plan.xTicks.forEach { (x, label) ->
+                val textWidth = tickPaint.measureText(label)
+                val start = (x - textWidth / 2).coerceIn(0f, (plan.width - textWidth).coerceAtLeast(0f))
+                canvas.drawText(label, start, baseline, tickPaint)
+            }
         }
         return bitmap
     }

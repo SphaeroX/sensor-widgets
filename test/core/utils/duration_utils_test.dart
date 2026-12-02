@@ -54,4 +54,32 @@ void main() {
       expect(DurationUtils.effectiveBucketInterval(timeRange: 'garbage'), '1h');
     });
   });
+
+  group('DurationUtils.detailBucketInterval', () {
+    test('aims for a fine resolution of at most 240 points', () {
+      expect(DurationUtils.detailBucketInterval('1h'), '1m');
+      expect(DurationUtils.detailBucketInterval('6h'), '5m');
+      expect(DurationUtils.detailBucketInterval('24h'), '10m');
+      expect(DurationUtils.detailBucketInterval('7d'), '1h');
+      expect(DurationUtils.detailBucketInterval('30d'), '3h');
+    });
+
+    test('never exceeds the bucket limit', () {
+      for (final range in ['1h', '6h', '24h', '7d', '30d', '90d']) {
+        final interval = DurationUtils.detailBucketInterval(range);
+        final buckets =
+            DurationUtils.parseSeconds(range)! /
+            DurationUtils.parseSeconds(interval)!;
+        expect(
+          buckets,
+          lessThanOrEqualTo(DurationUtils.detailTargetBuckets),
+          reason: range,
+        );
+      }
+    });
+
+    test('falls back to 1h for unparseable input', () {
+      expect(DurationUtils.detailBucketInterval('garbage'), '1h');
+    });
+  });
 }

@@ -34,6 +34,7 @@ Unlike generic widget frameworks that require the main app to run in the backgro
 - **Connection Management:** Manage multiple InfluxDB instances (Cloud TSM, Cloud Serverless, self-hosted v1/v2/v3). Includes live connection testing.
 - **Schema Discovery:** Automatically queries `SHOW MEASUREMENTS`, `SHOW FIELD KEYS`, `SHOW TAG KEYS`, and `SHOW TAG VALUES` for auto-complete assistance, with seamless manual free-text override.
 - **Live Preview:** See real-time data previews in the widget editor before adding the widget to your home screen.
+- **Interactive History:** Tap a widget on the home screen to open its history in the app. Drag a finger across the chart to see when what happened (time and value of every point), switch between 1h, 6h, 24h, 7d and 30d, and read min, max and average. Gauge zones, indicator-lamp on/off times and all multi-value rows with one shared cursor are shown too.
 - **Home-Screen Binding:** Native selection activity (Android) and AppIntents `WidgetConfigurationIntent` with `EntityQuery` (iOS 17+) allowing direct widget assignment.
 
 ---
@@ -56,7 +57,7 @@ Switch on **Berechnungsformel verwenden** to combine several fields before they 
 <img src="docs/screenshots/app_formula_templates.png" alt="Formula help with templates" width="260"> <img src="docs/screenshots/app_formula_editor.png" alt="Formula editor with steps and variables" width="260"> <img src="docs/screenshots/app_formula_preview.png" alt="Live preview of a calculated IAQ chart" width="260">
 
 ### 4. Place it on the home screen
-Long-press the home screen, add the **Sensor Widgets** widget and pick your widget in the selection list (Android) or the widget settings (iOS). Resize it freely; the content scales with the widget.
+Long-press the home screen, add the **Sensor Widgets** widget and pick your widget in the selection list (Android) or the widget settings (iOS). Resize it freely; the content scales with the widget. Turn on **axes** for a history chart to see times below the line. Tap the widget to open its interactive history in the app (home screen widgets themselves only react to taps, so scrubbing happens in the app).
 
 > The screenshots show the app's own previews with demo data. They are generated automatically from `screenshot_test/` (see [Regenerating the screenshots](#regenerating-the-screenshots)).
 

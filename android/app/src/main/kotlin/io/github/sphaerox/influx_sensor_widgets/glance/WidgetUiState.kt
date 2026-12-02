@@ -21,6 +21,8 @@ data class WidgetUiState(
     val gaugeMaxStr: String? = null,
     val chartNormalizedPoints: List<Float>? = null,
     val chartValues: List<Double>? = null,
+    /** Epoch ms per chart value (time axis); null for caches without point times. */
+    val chartTimestamps: List<Long>? = null,
     val chartStyle: ChartStyle? = null,
     val appearance: WidgetAppearance? = null,
     val chartMinStr: String? = null,

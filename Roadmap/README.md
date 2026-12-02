@@ -46,14 +46,20 @@ Diese Datei ist das zentrale, projektübergreifende Gedächtnis des Projekts. Si
   - [x] Variablen per Picker aus dem DB-Schema wählbar (kein manuelles Tippen von Feldnamen), Formel-Editor bei allen Typen, In-App-Hilfe mit Vorlagen (z. B. IAQ).
   - [x] Frei konfigurierbarer Farbverlauf nach Wert im Verlaufschart (Dart, Android, iOS).
   - [x] Styling: App-UI-Redesign (Material 3, Hell/Dunkel, Typ-Kacheln), Widget-Optik pro Widget, Vorschau-Parität.
+- [x] **Meilenstein 5 (`Task_34`–`Task_40`):** Interaktiver Verlauf (Detailansicht):
+  - [x] Tipp aufs Homescreen-Widget öffnet die App direkt in der Detailansicht dieses Widgets (Deep-Link `influxwidget://widget/<id>[?item=<field>]`, eigener Channel `sensor_widgets/widget_launch`).
+  - [x] Interaktiver Chart in der App: Finger über den Graphen ziehen zeigt Zeit und Wert (Scrubbing), Zeitachse, Zeitraum-Chips (1h bis 30d), Statistik.
+  - [x] Detailansicht für alle 6 Typen mit typ-spezifischen Overlays (Gauge-Farbzonen, Lampen-Schaltphasen, Multi-Value mit synchronem Cursor).
+  - [x] Zeitachse (Uhrzeiten) im nativen Verlaufs-Widget bei aktivem `showAxes`, identisch in Dart, Kotlin, Swift.
+  - Hintergrund: Homescreen-Widgets bekommen auf Android und iOS keine Wisch- oder Halte-Gesten; echtes Scrubbing geht nur in der App.
 
 ---
 
 ## 2. Aktueller Status
 
-* **Status:** Meilensteine 1 bis 4 umgesetzt
+* **Status:** Meilensteine 1 bis 5 umgesetzt (iOS-Teile von Meilenstein 5 warten auf einen CI-Lauf)
 * **Aktiver Task:** Keiner (alle Tasks abgearbeitet)
-* **Fortschritt:** 33 / 33 Tasks abgeschlossen (Meilenstein 1: 10/10 · Meilenstein 2: 5/5 · Meilenstein 3: 5/5 · Meilenstein 4: 13/13)
+* **Fortschritt:** 40 / 40 Tasks abgeschlossen (Meilenstein 1: 10/10 · Meilenstein 2: 5/5 · Meilenstein 3: 5/5 · Meilenstein 4: 13/13 · Meilenstein 5: 7/7)
 
 | Task-ID | Titel | Status | Verantwortlicher Agent / Info |
 | :--- | :--- | :--- | :--- |
@@ -90,6 +96,13 @@ Diese Datei ist das zentrale, projektübergreifende Gedächtnis des Projekts. Si
 | `Task_31` | App-UI-Redesign (Dashboard, Editor, Typ-Kacheln, Hell/Dunkel) | `Erledigt` | Archiviert in `Roadmap/Archiv/Task_31.md` |
 | `Task_32` | Widget-Optik pro Widget mit Vorschau-Parität | `Erledigt` | Archiviert in `Roadmap/Archiv/Task_32.md` (Optik auf Geraeten nicht geprueft) |
 | `Task_33` | End-to-End-Verifikation, CI & Dokumentation (Meilenstein 4) | `Erledigt` | Archiviert in `Roadmap/Archiv/Task_33.md` |
+| `Task_34` | Deep-Link: Tipp aufs Widget öffnet die Detailansicht | `Erledigt` | Archiviert in `Roadmap/Archiv/Task_34.md` (iOS wartet auf CI) |
+| `Task_35` | Daten-Layer der Detailansicht (Zeitraum, Intervall, Statistik) | `Erledigt` | Archiviert in `Roadmap/Archiv/Task_35.md` |
+| `Task_36` | Interaktiver Chart (Scrubbing, Tooltip, Zeitachse) | `Erledigt` | Archiviert in `Roadmap/Archiv/Task_36.md` |
+| `Task_37` | Detailansicht für Verlauf, Einzelwert und Aggregat | `Erledigt` | Archiviert in `Roadmap/Archiv/Task_37.md` |
+| `Task_38` | Detailansicht für Gauge, Indikatorlampe und Multi-Value | `Erledigt` | Archiviert in `Roadmap/Archiv/Task_38.md` (iOS wartet auf CI) |
+| `Task_39` | Zeitachse im nativen Verlaufs-Widget (Android, iOS, Vorschau) | `Erledigt` | Archiviert in `Roadmap/Archiv/Task_39.md` (iOS wartet auf CI) |
+| `Task_40` | End-to-End-Verifikation, CI & Dokumentation (Meilenstein 5) | `Erledigt` | Archiviert in `Roadmap/Archiv/Task_40.md` (iOS-CI ausstehend) |
 
 *(Hinweis: Sobald ein Task ins `Archiv/` verschoben wird, wird der Status hier auf `Erledigt` gesetzt.)*
 
@@ -161,6 +174,12 @@ Dieses Kapitel wird von den KI-Agenten fortlaufend aktualisiert, sobald architek
 - Jede Kontrakt-Änderung ändert Dart, Kotlin, Swift und Fixtures im selben Task. Alte Widget-JSONs müssen unverändert funktionieren.
 - Testordner dieses Flutter-Projekts ist `test/` (plus `integration_test/`, `android/app/src/test/`, `ios/`); ein Ordner `tests/` existiert bewusst nicht.
 - Gradient/Bitmap auf Android Glance ist ein bekanntes technisches Risiko (Bitmap-Größe in RemoteViews), siehe `Task_30`.
+
+### 3.6 Meilenstein 5: Interaktiver Verlauf (keine Kontrakt-Änderung)
+- **Plattform-Grenze:** Homescreen-Widgets bekommen nur Taps (Android Glance) bzw. Buttons/Links (iOS WidgetKit). Wischen und langes Drücken gehören dem Launcher. Scrubbing findet deshalb in der App statt.
+- **Deep-Link:** `influxwidget://widget/<percent-encoded widgetId>` mit optionalem `?item=<percent-encoded field>`. Eigener MethodChannel `sensor_widgets/widget_launch` (`getInitialLink` von Dart, `onLink` von nativ). Kein `home_widget`-Launch-Handling, weil iOS über `FlutterSceneDelegate` läuft.
+- **Chart:** Eigener `CustomPainter`, keine Chart-Bibliothek. X-Achse zeitproportional.
+- **Zeitachse:** gemeinsamer Tick-Algorithmus, abgesichert über `fixtures/chart/time_axis_cases.json` (Dart, Kotlin, Swift). Im nativen Widget nur bei `chartStyle.showAxes`.
 
 ---
 

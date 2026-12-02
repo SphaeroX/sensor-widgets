@@ -212,6 +212,96 @@ abstract class AppLocalizations {
   /// **'Actions'**
   String get dashboardActionsTooltip;
 
+  /// Snackbar when a home screen widget opens the app with an id that is not configured.
+  ///
+  /// In en, this message translates to:
+  /// **'This widget no longer exists in the app.'**
+  String get widgetLaunchUnknown;
+
+  /// No description provided for @chartTooFewPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough data points for a chart.'**
+  String get chartTooFewPoints;
+
+  /// No description provided for @dashboardShowHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Show history'**
+  String get dashboardShowHistory;
+
+  /// No description provided for @detailRefreshTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get detailRefreshTooltip;
+
+  /// No description provided for @detailRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get detailRetry;
+
+  /// No description provided for @detailNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'No data in this time range.'**
+  String get detailNoData;
+
+  /// No description provided for @detailLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest {time}'**
+  String detailLatest(String time);
+
+  /// No description provided for @detailStatMin.
+  ///
+  /// In en, this message translates to:
+  /// **'Min'**
+  String get detailStatMin;
+
+  /// No description provided for @detailStatMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Max'**
+  String get detailStatMax;
+
+  /// No description provided for @detailStatMean.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg'**
+  String get detailStatMean;
+
+  /// No description provided for @detailAggregateCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'{function} over the range'**
+  String detailAggregateCaption(String function);
+
+  /// No description provided for @detailLampOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On at {time}'**
+  String detailLampOn(String time);
+
+  /// No description provided for @detailLampOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off at {time}'**
+  String detailLampOff(String time);
+
+  /// No description provided for @chartSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'History from {start} to {end}: min {min}, max {max}, latest {latest}'**
+  String chartSemantics(
+    String start,
+    String end,
+    String min,
+    String max,
+    String latest,
+  );
+
   /// No description provided for @connectionsTitle.
   ///
   /// In en, this message translates to:
