@@ -11,8 +11,8 @@ final connectionsControllerProvider =
     );
 
 class ConnectionsController extends AsyncNotifier<List<InfluxConnection>> {
-  late final ConnectionRepository _repo;
-  late final InfluxApiClient _apiClient;
+  late ConnectionRepository _repo;
+  late InfluxApiClient _apiClient;
 
   @override
   Future<List<InfluxConnection>> build() async {

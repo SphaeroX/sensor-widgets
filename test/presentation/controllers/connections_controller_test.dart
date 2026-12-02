@@ -48,6 +48,25 @@ void main() {
       verify(() => mockRepo.getConnections()).called(1);
     });
 
+    test(
+      'reloads after being invalidated (e.g. after a backup restore)',
+      () async {
+        when(() => mockRepo.getConnections()).thenAnswer((_) async => []);
+        final sub = container.listen(connectionsControllerProvider, (_, _) {});
+        await container.read(connectionsControllerProvider.future);
+
+        when(() => mockRepo.getConnections())
+            .thenAnswer((_) async => [testConn]);
+        container.invalidate(connectionsControllerProvider);
+        final state = await container.read(
+          connectionsControllerProvider.future,
+        );
+
+        expect(state, [testConn]);
+        sub.close();
+      },
+    );
+
     test('saveConnection saves to repository and updates state', () async {
       when(() => mockRepo.getConnections()).thenAnswer((_) async => []);
       when(() => mockRepo.saveConnection(testConn, token: 'secret-tok'))

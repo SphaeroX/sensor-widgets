@@ -79,6 +79,22 @@ void main() {
     });
 
     test(
+      'reloads after being invalidated (e.g. after a backup restore)',
+      () async {
+        when(() => mockWidgetRepo.getWidgets())
+            .thenAnswer((_) async => [testWidget]);
+        final sub = container.listen(widgetsControllerProvider, (_, _) {});
+        await container.read(widgetsControllerProvider.future);
+
+        container.invalidate(widgetsControllerProvider);
+        final state = await container.read(widgetsControllerProvider.future);
+
+        expect(state, [testWidget]);
+        sub.close();
+      },
+    );
+
+    test(
       'saveWidget, duplicateWidget and deleteWidget call repository',
       () async {
         when(() => mockWidgetRepo.getWidgets()).thenAnswer((_) async => []);

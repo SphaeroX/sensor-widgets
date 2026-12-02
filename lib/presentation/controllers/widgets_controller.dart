@@ -63,13 +63,13 @@ final widgetsControllerProvider =
     );
 
 class WidgetsController extends AsyncNotifier<List<WidgetDefinition>> {
-  late final WidgetDefinitionRepository _repository;
-  late final ConnectionRepository _connectionRepository;
-  late final InfluxApiClient _apiClient;
-  late final SharedWidgetStore _sharedWidgetStore;
+  late WidgetDefinitionRepository _repository;
+  late ConnectionRepository _connectionRepository;
+  late InfluxApiClient _apiClient;
+  late SharedWidgetStore _sharedWidgetStore;
   final InfluxQlQueryBuilder _queryBuilder = const InfluxQlQueryBuilder();
   final InfluxResponseParser _responseParser = const InfluxResponseParser();
-  late final FormulaCalculationService _formulaCalculationService;
+  late FormulaCalculationService _formulaCalculationService;
 
   @override
   Future<List<WidgetDefinition>> build() async {
