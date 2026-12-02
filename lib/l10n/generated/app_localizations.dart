@@ -2212,6 +2212,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 day} other{{count} days}}'**
   String durationDays(int count);
+
+  /// No description provided for @dashboardSettingsTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get dashboardSettingsTooltip;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsBackupSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get settingsBackupSection;
+
+  /// No description provided for @settingsBackupExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export backup'**
+  String get settingsBackupExport;
+
+  /// No description provided for @settingsBackupExportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saves all connections including API tokens and all widgets to a JSON file. The file contains credentials: keep it private.'**
+  String get settingsBackupExportHint;
+
+  /// No description provided for @settingsBackupImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Load backup'**
+  String get settingsBackupImport;
+
+  /// No description provided for @settingsBackupImportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaces all connections and widgets with those from a backup file.'**
+  String get settingsBackupImportHint;
+
+  /// No description provided for @settingsBackupSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved'**
+  String get settingsBackupSaved;
+
+  /// No description provided for @settingsBackupRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup loaded'**
+  String get settingsBackupRestored;
+
+  /// No description provided for @settingsBackupConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Load backup?'**
+  String get settingsBackupConfirmTitle;
+
+  /// No description provided for @settingsBackupConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup contains {connections, plural, =1{1 connection} other{{connections} connections}} and {widgets, plural, =1{1 widget} other{{widgets} widgets}}. All current connections and widgets will be replaced.'**
+  String settingsBackupConfirmBody(int connections, int widgets);
+
+  /// No description provided for @settingsBackupConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Load'**
+  String get settingsBackupConfirmAction;
+
+  /// No description provided for @settingsBackupNotABackup.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a backup of this app.'**
+  String get settingsBackupNotABackup;
+
+  /// No description provided for @settingsBackupUnsupportedVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup comes from a newer app version. Please update the app.'**
+  String get settingsBackupUnsupportedVersion;
+
+  /// No description provided for @settingsBackupInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup is damaged and could not be read.'**
+  String get settingsBackupInvalid;
+
+  /// No description provided for @settingsBackupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup failed: {error}'**
+  String settingsBackupFailed(String error);
 }
 
 class _AppLocalizationsDelegate

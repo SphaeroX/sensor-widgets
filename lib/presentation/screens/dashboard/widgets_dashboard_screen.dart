@@ -12,6 +12,8 @@ import 'package:sensor_widgets/presentation/providers/storage_providers.dart';
 import 'package:sensor_widgets/presentation/screens/connections/connections_list_screen.dart';
 import 'package:sensor_widgets/presentation/screens/detail/widget_detail_screen.dart';
 import 'package:sensor_widgets/presentation/screens/editor/widget_editor_screen.dart';
+import 'package:sensor_widgets/presentation/screens/settings/settings_screen.dart';
+import 'package:sensor_widgets/presentation/widgets/github_mark_icon.dart';
 import 'package:sensor_widgets/presentation/widgets/preview/history_chart_painter.dart';
 import 'package:sensor_widgets/presentation/widgets/widget_type_visuals.dart';
 
@@ -96,7 +98,7 @@ class _WidgetsDashboardScreenState
           ),
           IconButton(
             key: const Key('open_github_repo_btn'),
-            icon: const Icon(Icons.code),
+            icon: const GitHubMarkIcon(),
             tooltip: l10n.dashboardGithubTooltip,
             onPressed: () async {
               final opened = await ref
@@ -124,6 +126,16 @@ class _WidgetsDashboardScreenState
                 MaterialPageRoute<void>(
                   builder: (_) => const ConnectionsListScreen(),
                 ),
+              );
+            },
+          ),
+          IconButton(
+            key: const Key('open_settings_btn'),
+            icon: const Icon(Icons.settings_outlined),
+            tooltip: l10n.dashboardSettingsTooltip,
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
               );
             },
           ),

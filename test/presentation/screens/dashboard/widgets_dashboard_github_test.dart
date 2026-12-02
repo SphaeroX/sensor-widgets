@@ -11,6 +11,8 @@ import 'package:sensor_widgets/data/storage/shared_widget_store.dart';
 import 'package:sensor_widgets/l10n/generated/app_localizations.dart';
 import 'package:sensor_widgets/presentation/providers/storage_providers.dart';
 import 'package:sensor_widgets/presentation/screens/dashboard/widgets_dashboard_screen.dart';
+import 'package:sensor_widgets/presentation/screens/settings/settings_screen.dart';
+import 'package:sensor_widgets/presentation/widgets/github_mark_icon.dart';
 
 class MockWidgetRepo extends Mock implements WidgetDefinitionRepository {}
 
@@ -93,5 +95,29 @@ void main() {
       find.textContaining('https://github.com/SphaeroX/sensor-widgets'),
       findsOneWidget,
     );
+  });
+  testWidgets('GitHub button shows the GitHub mark', (tester) async {
+    await pumpDashboard(tester, MockLinkLauncher());
+
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('open_github_repo_btn')),
+        matching: find.byType(GitHubMarkIcon),
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('settings button opens the settings screen', (tester) async {
+    await pumpDashboard(tester, MockLinkLauncher());
+
+    final button = find.byKey(const Key('open_settings_btn'));
+    expect(button, findsOneWidget);
+    expect(find.byTooltip('Einstellungen'), findsOneWidget);
+
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(SettingsScreen), findsOneWidget);
   });
 }

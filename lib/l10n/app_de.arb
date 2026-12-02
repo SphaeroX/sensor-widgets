@@ -349,5 +349,21 @@
   "editorAggregateRange": "Aggregat-Zeitraum",
   "durationMinutes": "{count, plural, =1{1 Minute} other{{count} Minuten}}",
   "durationHours": "{count, plural, =1{1 Stunde} other{{count} Stunden}}",
-  "durationDays": "{count, plural, =1{1 Tag} other{{count} Tage}}"
+  "durationDays": "{count, plural, =1{1 Tag} other{{count} Tage}}",
+  "dashboardSettingsTooltip": "Einstellungen",
+  "settingsTitle": "Einstellungen",
+  "settingsBackupSection": "Backup",
+  "settingsBackupExport": "Backup exportieren",
+  "settingsBackupExportHint": "Speichert alle Verbindungen inklusive API-Tokens und alle Widgets in einer JSON-Datei. Die Datei enthält Zugangsdaten: vertraulich aufbewahren.",
+  "settingsBackupImport": "Backup laden",
+  "settingsBackupImportHint": "Ersetzt alle Verbindungen und Widgets durch die aus einer Backup-Datei.",
+  "settingsBackupSaved": "Backup gespeichert",
+  "settingsBackupRestored": "Backup geladen",
+  "settingsBackupConfirmTitle": "Backup laden?",
+  "settingsBackupConfirmBody": "Das Backup enthält {connections, plural, =1{1 Verbindung} other{{connections} Verbindungen}} und {widgets, plural, =1{1 Widget} other{{widgets} Widgets}}. Alle aktuellen Verbindungen und Widgets werden dadurch ersetzt.",
+  "settingsBackupConfirmAction": "Laden",
+  "settingsBackupNotABackup": "Die Datei ist kein Backup dieser App.",
+  "settingsBackupUnsupportedVersion": "Das Backup stammt aus einer neueren App-Version. Bitte die App aktualisieren.",
+  "settingsBackupInvalid": "Das Backup ist beschädigt und konnte nicht gelesen werden.",
+  "settingsBackupFailed": "Backup fehlgeschlagen: {error}"
 }

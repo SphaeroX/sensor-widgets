@@ -1277,4 +1277,73 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get dashboardSettingsTooltip => 'Einstellungen';
+
+  @override
+  String get settingsTitle => 'Einstellungen';
+
+  @override
+  String get settingsBackupSection => 'Backup';
+
+  @override
+  String get settingsBackupExport => 'Backup exportieren';
+
+  @override
+  String get settingsBackupExportHint =>
+      'Speichert alle Verbindungen inklusive API-Tokens und alle Widgets in einer JSON-Datei. Die Datei enthält Zugangsdaten: vertraulich aufbewahren.';
+
+  @override
+  String get settingsBackupImport => 'Backup laden';
+
+  @override
+  String get settingsBackupImportHint =>
+      'Ersetzt alle Verbindungen und Widgets durch die aus einer Backup-Datei.';
+
+  @override
+  String get settingsBackupSaved => 'Backup gespeichert';
+
+  @override
+  String get settingsBackupRestored => 'Backup geladen';
+
+  @override
+  String get settingsBackupConfirmTitle => 'Backup laden?';
+
+  @override
+  String settingsBackupConfirmBody(int connections, int widgets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      connections,
+      locale: localeName,
+      other: '$connections Verbindungen',
+      one: '1 Verbindung',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      widgets,
+      locale: localeName,
+      other: '$widgets Widgets',
+      one: '1 Widget',
+    );
+    return 'Das Backup enthält $_temp0 und $_temp1. Alle aktuellen Verbindungen und Widgets werden dadurch ersetzt.';
+  }
+
+  @override
+  String get settingsBackupConfirmAction => 'Laden';
+
+  @override
+  String get settingsBackupNotABackup =>
+      'Die Datei ist kein Backup dieser App.';
+
+  @override
+  String get settingsBackupUnsupportedVersion =>
+      'Das Backup stammt aus einer neueren App-Version. Bitte die App aktualisieren.';
+
+  @override
+  String get settingsBackupInvalid =>
+      'Das Backup ist beschädigt und konnte nicht gelesen werden.';
+
+  @override
+  String settingsBackupFailed(String error) {
+    return 'Backup fehlgeschlagen: $error';
+  }
 }

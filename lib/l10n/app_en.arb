@@ -858,5 +858,38 @@
         "type": "int"
       }
     }
+  },
+  "dashboardSettingsTooltip": "Settings",
+  "settingsTitle": "Settings",
+  "settingsBackupSection": "Backup",
+  "settingsBackupExport": "Export backup",
+  "settingsBackupExportHint": "Saves all connections including API tokens and all widgets to a JSON file. The file contains credentials: keep it private.",
+  "settingsBackupImport": "Load backup",
+  "settingsBackupImportHint": "Replaces all connections and widgets with those from a backup file.",
+  "settingsBackupSaved": "Backup saved",
+  "settingsBackupRestored": "Backup loaded",
+  "settingsBackupConfirmTitle": "Load backup?",
+  "settingsBackupConfirmBody": "The backup contains {connections, plural, =1{1 connection} other{{connections} connections}} and {widgets, plural, =1{1 widget} other{{widgets} widgets}}. All current connections and widgets will be replaced.",
+  "@settingsBackupConfirmBody": {
+    "placeholders": {
+      "connections": {
+        "type": "int"
+      },
+      "widgets": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsBackupConfirmAction": "Load",
+  "settingsBackupNotABackup": "This file is not a backup of this app.",
+  "settingsBackupUnsupportedVersion": "This backup comes from a newer app version. Please update the app.",
+  "settingsBackupInvalid": "The backup is damaged and could not be read.",
+  "settingsBackupFailed": "Backup failed: {error}",
+  "@settingsBackupFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
   }
 }

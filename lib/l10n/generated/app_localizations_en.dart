@@ -1264,4 +1264,73 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get dashboardSettingsTooltip => 'Settings';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsBackupSection => 'Backup';
+
+  @override
+  String get settingsBackupExport => 'Export backup';
+
+  @override
+  String get settingsBackupExportHint =>
+      'Saves all connections including API tokens and all widgets to a JSON file. The file contains credentials: keep it private.';
+
+  @override
+  String get settingsBackupImport => 'Load backup';
+
+  @override
+  String get settingsBackupImportHint =>
+      'Replaces all connections and widgets with those from a backup file.';
+
+  @override
+  String get settingsBackupSaved => 'Backup saved';
+
+  @override
+  String get settingsBackupRestored => 'Backup loaded';
+
+  @override
+  String get settingsBackupConfirmTitle => 'Load backup?';
+
+  @override
+  String settingsBackupConfirmBody(int connections, int widgets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      connections,
+      locale: localeName,
+      other: '$connections connections',
+      one: '1 connection',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      widgets,
+      locale: localeName,
+      other: '$widgets widgets',
+      one: '1 widget',
+    );
+    return 'The backup contains $_temp0 and $_temp1. All current connections and widgets will be replaced.';
+  }
+
+  @override
+  String get settingsBackupConfirmAction => 'Load';
+
+  @override
+  String get settingsBackupNotABackup =>
+      'This file is not a backup of this app.';
+
+  @override
+  String get settingsBackupUnsupportedVersion =>
+      'This backup comes from a newer app version. Please update the app.';
+
+  @override
+  String get settingsBackupInvalid =>
+      'The backup is damaged and could not be read.';
+
+  @override
+  String settingsBackupFailed(String error) {
+    return 'Backup failed: $error';
+  }
 }

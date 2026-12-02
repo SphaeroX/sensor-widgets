@@ -98,5 +98,26 @@ void main() {
       final list = saved['widgets'] as List<dynamic>;
       expect(list, isEmpty);
     });
+    test('replaceAll stores exactly the given widgets and notifies', () async {
+      when(() => mockSharedStore.saveString(any(), any()))
+          .thenAnswer((_) async {});
+      when(() => mockSharedStore.notifyWidgetsUpdated())
+          .thenAnswer((_) async {});
+
+      await repository.replaceAll(const [widget1]);
+
+      final captured =
+          verify(
+                () => mockSharedStore.saveString(
+                  StorageKeys.widgetDefinitionsKey,
+                  captureAny(),
+                ),
+              ).captured.single
+              as String;
+      final saved = json.decode(captured) as Map<String, dynamic>;
+      expect(saved['schemaVersion'], StorageKeys.schemaVersion);
+      expect(saved['widgets'], [widget1.toJson()]);
+      verify(() => mockSharedStore.notifyWidgetsUpdated()).called(1);
+    });
   });
 }

@@ -78,6 +78,10 @@ class WidgetDefinitionRepository {
     await _saveWidgetsEnvelope(updatedList);
   }
 
+  /// Replaces all widget definitions (backup restore).
+  Future<void> replaceAll(List<WidgetDefinition> widgets) =>
+      _saveWidgetsEnvelope(widgets);
+
   /// Deletes a widget configuration and triggers native widget reloads.
   Future<void> deleteWidget(String id) async {
     final list = await getWidgets();
