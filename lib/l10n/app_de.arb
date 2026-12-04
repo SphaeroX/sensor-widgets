@@ -365,5 +365,22 @@
   "settingsBackupNotABackup": "Die Datei ist kein Backup dieser App.",
   "settingsBackupUnsupportedVersion": "Das Backup stammt aus einer neueren App-Version. Bitte die App aktualisieren.",
   "settingsBackupInvalid": "Das Backup ist beschädigt und konnte nicht gelesen werden.",
-  "settingsBackupFailed": "Backup fehlgeschlagen: {error}"
+  "settingsBackupFailed": "Backup fehlgeschlagen: {error}",
+  "settingsMcpSection": "Claude & KI-Assistenten (MCP)",
+  "settingsMcpSwitch": "Lokaler MCP-Server",
+  "settingsMcpSwitchHint": "Erlaubt Claude Code oder Claude Desktop auf einem Rechner im selben WLAN, deine Widgets zu lesen und zu ändern. Läuft nur, solange die App geöffnet ist; der Bildschirm bleibt so lange an.",
+  "settingsMcpStarting": "Startet …",
+  "settingsMcpAddress": "Server-Adresse",
+  "settingsMcpCopyCommand": "Befehl für Claude Code kopieren",
+  "settingsMcpCopyCommandHint": "Einmal im Terminal auf deinem Rechner ausführen, dann Claude bitten, deine Widgets einzurichten.",
+  "settingsMcpCopyToken": "Zugriffstoken kopieren",
+  "settingsMcpCopyTokenHint": "Für andere MCP-Clients: als \"Authorization: Bearer <Token>\" senden. Wer ihn in deinem Netz kennt, kann deine Widgets ändern.",
+  "settingsMcpNewToken": "Neuen Zugriffstoken erzeugen",
+  "settingsMcpNewTokenHint": "Der alte Token funktioniert danach nicht mehr.",
+  "settingsMcpNewTokenConfirmTitle": "Neuen Zugriffstoken erzeugen?",
+  "settingsMcpNewTokenConfirmBody": "Mit dem alten Token eingerichtete Clients musst du neu einrichten.",
+  "settingsMcpNewTokenConfirmAction": "Erzeugen",
+  "settingsMcpCopied": "In die Zwischenablage kopiert",
+  "settingsMcpErrorNoNetwork": "Keine WLAN-Adresse gefunden. Verbinde das Handy mit demselben WLAN wie deinen Rechner.",
+  "settingsMcpErrorStart": "Der Server konnte nicht starten: {error}"
 }

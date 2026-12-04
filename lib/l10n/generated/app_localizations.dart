@@ -2308,6 +2308,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Backup failed: {error}'**
   String settingsBackupFailed(String error);
+
+  /// No description provided for @settingsMcpSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Claude & AI assistants (MCP)'**
+  String get settingsMcpSection;
+
+  /// No description provided for @settingsMcpSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Local MCP server'**
+  String get settingsMcpSwitch;
+
+  /// No description provided for @settingsMcpSwitchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Lets Claude Code or Claude Desktop on a computer in the same Wi-Fi read and change your widgets. Runs only while the app is open; the screen stays on meanwhile.'**
+  String get settingsMcpSwitchHint;
+
+  /// No description provided for @settingsMcpStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting…'**
+  String get settingsMcpStarting;
+
+  /// No description provided for @settingsMcpAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Server address'**
+  String get settingsMcpAddress;
+
+  /// No description provided for @settingsMcpCopyCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy command for Claude Code'**
+  String get settingsMcpCopyCommand;
+
+  /// No description provided for @settingsMcpCopyCommandHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Run it once in a terminal on your computer, then ask Claude to set up your widgets.'**
+  String get settingsMcpCopyCommandHint;
+
+  /// No description provided for @settingsMcpCopyToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy access token'**
+  String get settingsMcpCopyToken;
+
+  /// No description provided for @settingsMcpCopyTokenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For other MCP clients: send it as \"Authorization: Bearer <token>\". Anyone in your network who knows it can change your widgets.'**
+  String get settingsMcpCopyTokenHint;
+
+  /// No description provided for @settingsMcpNewToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Create new access token'**
+  String get settingsMcpNewToken;
+
+  /// No description provided for @settingsMcpNewTokenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The old token stops working.'**
+  String get settingsMcpNewTokenHint;
+
+  /// No description provided for @settingsMcpNewTokenConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create new access token?'**
+  String get settingsMcpNewTokenConfirmTitle;
+
+  /// No description provided for @settingsMcpNewTokenConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Clients set up with the old token have to be set up again.'**
+  String get settingsMcpNewTokenConfirmBody;
+
+  /// No description provided for @settingsMcpNewTokenConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get settingsMcpNewTokenConfirmAction;
+
+  /// No description provided for @settingsMcpCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied to clipboard'**
+  String get settingsMcpCopied;
+
+  /// No description provided for @settingsMcpErrorNoNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No Wi-Fi address found. Connect the phone to the same Wi-Fi as your computer.'**
+  String get settingsMcpErrorNoNetwork;
+
+  /// No description provided for @settingsMcpErrorStart.
+  ///
+  /// In en, this message translates to:
+  /// **'The server could not start: {error}'**
+  String settingsMcpErrorStart(String error);
 }
 
 class _AppLocalizationsDelegate

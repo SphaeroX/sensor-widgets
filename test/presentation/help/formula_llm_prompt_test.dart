@@ -231,4 +231,20 @@ void main() {
       expect(shared, contains('Antworte jetzt nur mit "OK"'));
     });
   });
+  group('buildWidgetFormatReference', () {
+    test('holds language, steps and widget JSON spec without chat '
+        'instructions', () {
+      final reference = buildWidgetFormatReference(_de);
+      for (final entry in formulaHelpEntries(_de)) {
+        expect(reference, contains(entry.signature));
+      }
+      for (final type in WidgetType.values) {
+        expect(reference, contains(type.wireName));
+      }
+      expect(reference, contains('formulaVariables'));
+      expect(reference, contains('chartStyle'));
+      expect(reference, contains('formulaSteps'));
+      expect(reference, isNot(contains('"OK"')));
+    });
+  });
 }

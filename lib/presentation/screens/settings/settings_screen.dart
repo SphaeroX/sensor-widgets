@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sensor_widgets/domain/backup/app_backup.dart';
@@ -6,8 +7,10 @@ import 'package:sensor_widgets/presentation/controllers/connections_controller.d
 import 'package:sensor_widgets/presentation/controllers/widgets_controller.dart';
 import 'package:sensor_widgets/presentation/providers/backup_providers.dart';
 import 'package:sensor_widgets/presentation/providers/storage_providers.dart';
+import 'package:sensor_widgets/presentation/screens/settings/mcp_server_section.dart';
 
-/// App settings: backup export and restore.
+/// App settings: backup export and restore, and on Android the local MCP
+/// server.
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
 
@@ -142,6 +145,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             enabled: !_restoring,
             onTap: () => _run(_import),
           ),
+          if (defaultTargetPlatform == TargetPlatform.android)
+            const McpServerSection(),
         ],
       ),
     );

@@ -1333,4 +1333,62 @@ class AppLocalizationsEn extends AppLocalizations {
   String settingsBackupFailed(String error) {
     return 'Backup failed: $error';
   }
+
+  @override
+  String get settingsMcpSection => 'Claude & AI assistants (MCP)';
+
+  @override
+  String get settingsMcpSwitch => 'Local MCP server';
+
+  @override
+  String get settingsMcpSwitchHint =>
+      'Lets Claude Code or Claude Desktop on a computer in the same Wi-Fi read and change your widgets. Runs only while the app is open; the screen stays on meanwhile.';
+
+  @override
+  String get settingsMcpStarting => 'Starting…';
+
+  @override
+  String get settingsMcpAddress => 'Server address';
+
+  @override
+  String get settingsMcpCopyCommand => 'Copy command for Claude Code';
+
+  @override
+  String get settingsMcpCopyCommandHint =>
+      'Run it once in a terminal on your computer, then ask Claude to set up your widgets.';
+
+  @override
+  String get settingsMcpCopyToken => 'Copy access token';
+
+  @override
+  String get settingsMcpCopyTokenHint =>
+      'For other MCP clients: send it as \"Authorization: Bearer <token>\". Anyone in your network who knows it can change your widgets.';
+
+  @override
+  String get settingsMcpNewToken => 'Create new access token';
+
+  @override
+  String get settingsMcpNewTokenHint => 'The old token stops working.';
+
+  @override
+  String get settingsMcpNewTokenConfirmTitle => 'Create new access token?';
+
+  @override
+  String get settingsMcpNewTokenConfirmBody =>
+      'Clients set up with the old token have to be set up again.';
+
+  @override
+  String get settingsMcpNewTokenConfirmAction => 'Create';
+
+  @override
+  String get settingsMcpCopied => 'Copied to clipboard';
+
+  @override
+  String get settingsMcpErrorNoNetwork =>
+      'No Wi-Fi address found. Connect the phone to the same Wi-Fi as your computer.';
+
+  @override
+  String settingsMcpErrorStart(String error) {
+    return 'The server could not start: $error';
+  }
 }

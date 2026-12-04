@@ -35,6 +35,7 @@ Unlike generic widget frameworks that require the main app to run in the backgro
 - **Schema Discovery:** Automatically queries `SHOW MEASUREMENTS`, `SHOW FIELD KEYS`, `SHOW TAG KEYS`, and `SHOW TAG VALUES` for auto-complete assistance, with seamless manual free-text override.
 - **Live Preview:** See real-time data previews in the widget editor before adding the widget to your home screen.
 - **Interactive History:** Tap a widget on the home screen to open its history in the app. Drag a finger across the chart to see when what happened (time and value of every point), switch between 1h, 6h, 24h, 7d and 30d, and read min, max and average. Gauge zones, indicator-lamp on/off times and all multi-value rows with one shared cursor are shown too.
+- **Set up widgets with Claude (Android):** Settings → "Local MCP server" starts a small [MCP](https://modelcontextprotocol.io) server inside the app while it is open. Copy the shown command into a terminal on a computer in the same Wi-Fi (`claude mcp add --transport http sensor-widgets http://<phone-ip>:8765/mcp --header "Authorization: Bearer <token>"`), then ask Claude Code to look at your measurements and create or change widgets. Access needs the token; connections and their API tokens can only be changed in the app.
 - **Home-Screen Binding:** Native selection activity (Android) and AppIntents `WidgetConfigurationIntent` with `EntityQuery` (iOS 17+) allowing direct widget assignment.
 
 ---
@@ -98,7 +99,7 @@ Long-press the home screen, add the **Sensor Widgets** widget and pick your widg
 ```
 
 ### Privacy & Security Guarantee
-- **No intermediary backend:** All network traffic travels directly between your device and your configured InfluxDB instance.
+- **No intermediary backend:** All network traffic travels directly between your device and your configured InfluxDB instance. The optional local MCP server (Android) listens only while you switch it on and the app is open, requires a random access token and never returns API tokens.
 - **Secure Token Storage:** API tokens are stored securely in Android `EncryptedSharedPreferences` and iOS App Group Keychain (`kSecClassGenericPassword`).
 - **Token Redaction:** All error handlers, query loggers, and exception types sanitize sensitive tokens with `***`.
 - **Offline Resilience:** Native widgets cache the most recent reading in shared local storage (`widget_cache_<id>`) and display cached data gracefully during network dropouts.

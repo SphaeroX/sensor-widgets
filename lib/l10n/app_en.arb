@@ -891,5 +891,29 @@
         "type": "String"
       }
     }
+  },
+  "settingsMcpSection": "Claude & AI assistants (MCP)",
+  "settingsMcpSwitch": "Local MCP server",
+  "settingsMcpSwitchHint": "Lets Claude Code or Claude Desktop on a computer in the same Wi-Fi read and change your widgets. Runs only while the app is open; the screen stays on meanwhile.",
+  "settingsMcpStarting": "Starting…",
+  "settingsMcpAddress": "Server address",
+  "settingsMcpCopyCommand": "Copy command for Claude Code",
+  "settingsMcpCopyCommandHint": "Run it once in a terminal on your computer, then ask Claude to set up your widgets.",
+  "settingsMcpCopyToken": "Copy access token",
+  "settingsMcpCopyTokenHint": "For other MCP clients: send it as \"Authorization: Bearer <token>\". Anyone in your network who knows it can change your widgets.",
+  "settingsMcpNewToken": "Create new access token",
+  "settingsMcpNewTokenHint": "The old token stops working.",
+  "settingsMcpNewTokenConfirmTitle": "Create new access token?",
+  "settingsMcpNewTokenConfirmBody": "Clients set up with the old token have to be set up again.",
+  "settingsMcpNewTokenConfirmAction": "Create",
+  "settingsMcpCopied": "Copied to clipboard",
+  "settingsMcpErrorNoNetwork": "No Wi-Fi address found. Connect the phone to the same Wi-Fi as your computer.",
+  "settingsMcpErrorStart": "The server could not start: {error}",
+  "@settingsMcpErrorStart": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
   }
 }

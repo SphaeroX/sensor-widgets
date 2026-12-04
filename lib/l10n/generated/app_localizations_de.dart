@@ -1346,4 +1346,63 @@ class AppLocalizationsDe extends AppLocalizations {
   String settingsBackupFailed(String error) {
     return 'Backup fehlgeschlagen: $error';
   }
+
+  @override
+  String get settingsMcpSection => 'Claude & KI-Assistenten (MCP)';
+
+  @override
+  String get settingsMcpSwitch => 'Lokaler MCP-Server';
+
+  @override
+  String get settingsMcpSwitchHint =>
+      'Erlaubt Claude Code oder Claude Desktop auf einem Rechner im selben WLAN, deine Widgets zu lesen und zu ändern. Läuft nur, solange die App geöffnet ist; der Bildschirm bleibt so lange an.';
+
+  @override
+  String get settingsMcpStarting => 'Startet …';
+
+  @override
+  String get settingsMcpAddress => 'Server-Adresse';
+
+  @override
+  String get settingsMcpCopyCommand => 'Befehl für Claude Code kopieren';
+
+  @override
+  String get settingsMcpCopyCommandHint =>
+      'Einmal im Terminal auf deinem Rechner ausführen, dann Claude bitten, deine Widgets einzurichten.';
+
+  @override
+  String get settingsMcpCopyToken => 'Zugriffstoken kopieren';
+
+  @override
+  String get settingsMcpCopyTokenHint =>
+      'Für andere MCP-Clients: als \"Authorization: Bearer <Token>\" senden. Wer ihn in deinem Netz kennt, kann deine Widgets ändern.';
+
+  @override
+  String get settingsMcpNewToken => 'Neuen Zugriffstoken erzeugen';
+
+  @override
+  String get settingsMcpNewTokenHint =>
+      'Der alte Token funktioniert danach nicht mehr.';
+
+  @override
+  String get settingsMcpNewTokenConfirmTitle => 'Neuen Zugriffstoken erzeugen?';
+
+  @override
+  String get settingsMcpNewTokenConfirmBody =>
+      'Mit dem alten Token eingerichtete Clients musst du neu einrichten.';
+
+  @override
+  String get settingsMcpNewTokenConfirmAction => 'Erzeugen';
+
+  @override
+  String get settingsMcpCopied => 'In die Zwischenablage kopiert';
+
+  @override
+  String get settingsMcpErrorNoNetwork =>
+      'Keine WLAN-Adresse gefunden. Verbinde das Handy mit demselben WLAN wie deinen Rechner.';
+
+  @override
+  String settingsMcpErrorStart(String error) {
+    return 'Der Server konnte nicht starten: $error';
+  }
 }

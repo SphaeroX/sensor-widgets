@@ -79,6 +79,22 @@ String buildWidgetCodePrompt({
   return b.toString().trimRight();
 }
 
+/// The reference part of [buildWidgetCodePrompt] alone: formula language,
+/// intermediate steps and the widget JSON format, without the chat process
+/// instructions. Served by the local MCP server (`get_widget_format`).
+String buildWidgetFormatReference(AppLocalizations l10n) {
+  final t = PromptTexts.of(l10n);
+  final b = StringBuffer();
+  _writeLanguage(b, t, l10n);
+  b
+    ..writeln()
+    ..writeln(t.stepsHeading)
+    ..writeln(t.stepsBody)
+    ..writeln()
+    ..writeln(t.widgetCodeSpec);
+  return b.toString().trimRight();
+}
+
 void _writeLanguage(StringBuffer b, PromptTexts t, AppLocalizations l10n) {
   b
     ..writeln(t.languageHeading)
